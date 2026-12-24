@@ -1,4 +1,4 @@
-package com.api.flashlearn.unit;
+package com.api.flashlearn.unit.user;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

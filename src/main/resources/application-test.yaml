@@ -1,0 +1,4 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop # only apply for testcontainer, creating and dropping a DB instance for test session

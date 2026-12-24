@@ -1,4 +1,4 @@
-package com.api.flashlearn.unit;
+package com.api.flashlearn.unit.auth;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.UUID;
 
 import com.api.flashlearn.dtos.*;
 import com.api.flashlearn.entities.*;
@@ -437,7 +438,7 @@ public class AuthServiceTest {
                 assertSame(expected, result);
                 ArgumentCaptor<String> tokenCaptor = ArgumentCaptor.forClass(String.class);
                 verify(passwordResetTokenMapper).toEntity(tokenCaptor.capture(), eq(42L));
-                assertDoesNotThrow(() -> java.util.UUID.fromString(tokenCaptor.getValue()));
+                assertDoesNotThrow(() -> UUID.fromString(tokenCaptor.getValue()));
                 verify(passwordResetTokenRepository).save(tokenEntity);
                 verify(passwordResetTokenMapper).toDto(tokenEntity);
         }

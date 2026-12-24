@@ -1,4 +1,4 @@
-package com.api.flashlearn.unit;
+package com.api.flashlearn.unit.flashcard;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

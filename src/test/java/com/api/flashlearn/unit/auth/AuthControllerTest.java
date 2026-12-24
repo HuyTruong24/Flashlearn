@@ -1,4 +1,4 @@
-package com.api.flashlearn.unit;
+package com.api.flashlearn.unit.auth;
 
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;

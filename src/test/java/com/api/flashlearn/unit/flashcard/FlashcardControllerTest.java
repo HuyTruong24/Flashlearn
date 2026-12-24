@@ -1,4 +1,4 @@
-package com.api.flashlearn.unit;
+package com.api.flashlearn.unit.flashcard;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
