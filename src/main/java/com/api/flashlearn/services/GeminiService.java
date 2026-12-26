@@ -3,7 +3,6 @@ package com.api.flashlearn.services;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
-
 import com.api.flashlearn.dtos.FlashcardDto;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -11,20 +10,19 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 
-
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 
 import java.lang.reflect.Type;
 
 @Service
+@RequiredArgsConstructor
 public class GeminiService {
-    @Autowired
     private WebClient webClient;
-    
+
     /**
      * Generates a summary of the provided content using the Gemini API.
      *
@@ -32,8 +30,9 @@ public class GeminiService {
      * @return the generated summary
      */
     public String generateSummary(String content) {
-        String requestText = String.format("Summarize the following text please:\n---------------------------\n%s", content);
-        
+        String requestText = String.format("Summarize the following text please:\n---------------------------\n%s",
+                content);
+
         String response = webClient.post()
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(buildRequestBody(requestText))
@@ -62,7 +61,7 @@ public class GeminiService {
 
         String text = getText(response);
         return convertToFlashCards(text);
-        
+
     }
 
     /**
@@ -72,23 +71,24 @@ public class GeminiService {
      * @return the JSON string representing the request body
      */
     private String buildRequestBody(String requestText) {
-        /*  Structure of payload:
-            {
-                "contents": [
-                    {
-                        "role": "user",
-                        "parts": [
-                            {
-                                "text": requestText
-                            }
-                        ]
-                    }
-                ],
-                "generationConfig": {
-                    "temperature": 1
-                }
-            }
-        */
+        /*
+         * Structure of payload:
+         * {
+         * "contents": [
+         * {
+         * "role": "user",
+         * "parts": [
+         * {
+         * "text": requestText
+         * }
+         * ]
+         * }
+         * ],
+         * "generationConfig": {
+         * "temperature": 1
+         * }
+         * }
+         */
         Gson gson = new Gson();
 
         JsonObject partsFirst = new JsonObject();
@@ -116,7 +116,8 @@ public class GeminiService {
 
     private String getText(String rb) {
         String text = null;
-        if (rb == null || rb.isEmpty()) return text;
+        if (rb == null || rb.isEmpty())
+            return text;
 
         Gson gson = new Gson();
         JsonObject jsonResponse = gson.fromJson(rb, JsonObject.class);
@@ -124,24 +125,27 @@ public class GeminiService {
         // Extract the relevant text from the response
         if (jsonResponse.has("candidates") && !jsonResponse.getAsJsonArray("candidates").isEmpty()) {
             JsonObject firstCandidate = jsonResponse.getAsJsonArray("candidates").get(0).getAsJsonObject();
-            if (firstCandidate.has("content") && firstCandidate.getAsJsonObject("content").has("parts") && !firstCandidate.getAsJsonObject("content").getAsJsonArray("parts").isEmpty()) {
-                text = firstCandidate.getAsJsonObject("content").getAsJsonArray("parts").get(0).getAsJsonObject().get("text").getAsString();
+            if (firstCandidate.has("content") && firstCandidate.getAsJsonObject("content").has("parts")
+                    && !firstCandidate.getAsJsonObject("content").getAsJsonArray("parts").isEmpty()) {
+                text = firstCandidate.getAsJsonObject("content").getAsJsonArray("parts").get(0).getAsJsonObject()
+                        .get("text").getAsString();
             }
         }
 
         return text;
     }
-    
-    private List<FlashcardDto> convertToFlashCards(String flashcardJson){
-        if(flashcardJson == null) return null;
 
-        String cleaned = flashcardJson.replaceAll("(?s).*?\\[", "[")  // keep only JSON array
-                .replaceAll("]\n```", "]");     // strip trailing markdown
+    private List<FlashcardDto> convertToFlashCards(String flashcardJson) {
+        if (flashcardJson == null)
+            return null;
+
+        String cleaned = flashcardJson.replaceAll("(?s).*?\\[", "[") // keep only JSON array
+                .replaceAll("]\n```", "]"); // strip trailing markdown
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        Type listType = new TypeToken<List<FlashcardDto>>(){}.getType();
+        Type listType = new TypeToken<List<FlashcardDto>>() {
+        }.getType();
 
         return gson.fromJson(cleaned, listType);
     }
-    
-    
+
 }

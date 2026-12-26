@@ -10,7 +10,6 @@ import java.util.List;
 import com.api.flashlearn.controllers.FolderController;
 import com.api.flashlearn.dtos.*;
 import com.api.flashlearn.entities.User;
-import com.api.flashlearn.exceptions.DuplicateFolderNameException;
 import com.api.flashlearn.exceptions.FolderNotFoundException;
 import com.api.flashlearn.services.AuthService;
 import com.api.flashlearn.services.FolderService;

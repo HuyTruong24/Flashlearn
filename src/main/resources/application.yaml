@@ -2,7 +2,7 @@ spring:
   application:
     name: flashlearn
   datasource:
-    url: jdbc:mysql://localhost:3306/flashlearn?createDatabaseIfNotExist=true
+    url: ${DB_DOCKER_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
   jpa:
@@ -10,6 +10,7 @@ spring:
     hibernate:
       ddl-auto: validate # database schema must match your JPA entity definitions.
   flyway:
+    enabled: true
     baseline-on-migrate: true
   jwt:
     secret: ${JWT_SECRET}

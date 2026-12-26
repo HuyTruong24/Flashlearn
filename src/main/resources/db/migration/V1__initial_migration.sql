@@ -6,7 +6,7 @@ Create table user (
 	profile_img_url varchar(255),
 	verification_code varchar(6) default null,
 	code_expiry_time TIMESTAMP default null,
-	enabled boolean default false,
+	enabled boolean default false
 );
 Create table folder (
 	id bigint auto_increment primary key,
@@ -19,7 +19,7 @@ Create table folder (
 	foreign key (user_id) references user(id)
 );
 Create table flashcard (
-	id CHAR(36) NOT NULL PRIMARY KEY DEFAULT (UUID()),
+	id VARCHAR(255) NOT NULL PRIMARY KEY DEFAULT (UUID()),
 	question text not null,
 	answer text not null,
 	folder_id bigint not null,
@@ -32,4 +32,4 @@ Create table password_reset_token (
 	user_id BIGINT NOT NULL,
 	expiry_date TIMESTAMP NOT NULL,
 	foreign key (user_id) references user(id)
-)
+);
